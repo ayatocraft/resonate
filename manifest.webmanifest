@@ -1,0 +1,12 @@
+{
+  "id": "./",
+  "name": "Resonate Music Player",
+  "short_name": "Resonate",
+  "description": "ローカル音楽を楽しむミュージックプレーヤー",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101014",
+  "theme_color": "#101014",
+  "icons": []
+}
