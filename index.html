@@ -1106,6 +1106,20 @@ input[type="range"]{ -webkit-appearance: none; appearance: none; background: tra
   .view { padding-left:10px !important; padding-right:10px !important; }
 }
 
+
+/* ===== 音響くん ===== */
+.onkyo-box{ width:min(380px,calc(100vw - 28px)); max-height:86vh; overflow-y:auto; }
+.onkyo-row{ margin-bottom:14px; }
+.onkyo-row label{ display:block; font-size:12px; opacity:.75; margin-bottom:6px; }
+.onkyo-select{ width:100%; padding:10px 12px; border-radius:12px; border:1px solid var(--m3-outline); background:transparent; color:inherit; font:inherit; }
+.onkyo-select option{ color:#000; }
+.onkyo-range{ width:100%; accent-color: var(--accent); }
+.onkyo-val{ text-align:center; font-size:13px; opacity:.8; }
+.onkyo-toggle{ width:100%; padding:10px 12px; border:none; border-radius:12px; cursor:pointer; font:inherit; font-weight:700; background:var(--m3-outline); color:inherit; margin-bottom:8px; }
+.onkyo-toggle.on{ background:var(--accent); color:#fff; }
+.onkyo-sub{ font-size:11px; opacity:.6; margin:-4px 0 10px; }
+.onkyo-sec{ border-top:1px solid var(--m3-outline); padding-top:14px; margin-top:6px; }
+#btnOnkyo.active{ color:var(--accent); }
 </style>
 </head>
 <body>
@@ -1157,8 +1171,8 @@ input[type="range"]{ -webkit-appearance: none; appearance: none; background: tra
               <span>ZIPを追加<span class="umi-sub">曲+歌詞ファイルをまとめて取り込み</span></span>
             </button>
           </div>
-          <input type="file" id="fileInput" accept="audio/*" multiple class="hidden">
-          <input type="file" id="zipInput" accept=".zip" multiple class="hidden">
+          <input type="file" id="fileInput" multiple class="hidden">
+          <input type="file" id="zipInput" multiple class="hidden">
         </div>
         <button class="icon-btn" id="sidebarToggleTop" title="サイドパネルの表示切替">
           <span class="material-symbols-rounded">view_sidebar</span>
@@ -1317,6 +1331,7 @@ input[type="range"]{ -webkit-appearance: none; appearance: none; background: tra
     </div>
 
     <div class="pb-right">
+      <button class="icon-btn" id="btnOnkyo" title="音響くん"><span class="material-symbols-rounded">graphic_eq</span></button>
       <button class="icon-btn" id="btnLyricsToggle" title="歌詞を表示"><span class="material-symbols-rounded">lyrics</span></button>
       <button class="icon-btn" id="btnQueue" title="サイドパネルを開く"><span class="material-symbols-rounded">queue_music</span></button>
       <div class="volume-group">
@@ -1393,6 +1408,52 @@ input[type="range"]{ -webkit-appearance: none; appearance: none; background: tra
     <div class="modal-actions">
       <button class="btn btn-tonal" id="newPlaylistCancel">キャンセル</button>
       <button class="btn btn-filled" id="newPlaylistConfirm"><span class="material-symbols-rounded">add</span>作成</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal-backdrop" id="onkyoModal">
+  <div class="modal-box onkyo-box">
+    <div class="modal-title">音響くん Gen.2</div>
+    <button class="onkyo-toggle" id="onkyoPower">音響 OFF</button>
+    <div class="onkyo-row">
+      <label>音響モード</label>
+      <select class="onkyo-select" id="onkyoMode">
+        <option value="studio">スタジオ音響</option>
+        <option value="live">ライブ音響</option>
+        <option value="space">空間音響</option>
+        <option value="cinema">シネマ音響</option>
+        <option value="home">お家音響</option>
+        <option value="rhythm">リズム音響</option>
+        <option value="superlive">超ライブ音響</option>
+        <option value="echo">超反響音響</option>
+        <option value="relax">リラックス音響</option>
+      </select>
+    </div>
+    <div class="onkyo-row">
+      <label>音響強度</label>
+      <input type="range" class="onkyo-range" id="onkyoStrength" min="40" max="115" value="88">
+      <div class="onkyo-val" id="onkyoStrengthVal">88%</div>
+    </div>
+    <button class="onkyo-toggle" id="onkyoBass">バスブースト OFF</button>
+    <button class="onkyo-toggle" id="onkyoHead">ヘッドトラック OFF</button>
+    <div class="onkyo-sub">未対応環境では仮想ヘッドトラック(自動パン)になります</div>
+    <button class="onkyo-toggle on" id="onkyoClip">音割れ対策 ON</button>
+    <div class="onkyo-sec">
+      <div class="onkyo-row"><label>よく聞くジャンル</label>
+        <select class="onkyo-select" id="pzGenre"><option value="jpop">J-POP</option><option value="rock">ロック</option><option value="edm">EDM</option><option value="classic">クラシック</option><option value="movie">映画・ゲーム</option></select></div>
+      <div class="onkyo-row"><label>重低音は好き？</label>
+        <select class="onkyo-select" id="pzBass"><option value="yes">はい</option><option value="normal">普通</option><option value="no">いいえ</option></select></div>
+      <div class="onkyo-row"><label>ライブ感は好き？</label>
+        <select class="onkyo-select" id="pzLive"><option value="yes">はい</option><option value="normal">普通</option><option value="no">いいえ</option></select></div>
+      <div class="onkyo-row"><label>主に使う機器</label>
+        <select class="onkyo-select" id="pzDevice"><option value="earphone">イヤホン</option><option value="headphone">ヘッドホン</option><option value="speaker">スピーカー</option></select></div>
+      <button class="onkyo-toggle" id="pzApply">パーソナライズで設定を自動調整</button>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-tonal" id="onkyoReset">リセット</button>
+      <button class="btn btn-filled" id="onkyoClose">閉じる</button>
     </div>
   </div>
 </div>
@@ -1613,7 +1674,7 @@ async function importZipFile(file) {
   try {
     const zip = await JSZip.loadAsync(file);
     const entries = Object.values(zip.files).filter((f) => !f.dir);
-    const audioExts = /\.(mp3|m4a|wav|ogg|flac|aac)$/i;
+    const audioExts = /^(?!.*(__MACOSX|\/\.|^\.)).*\.(?!(lrc|txt|jpe?g|png|gif|webp|heic|json|html?|css|js|pdf|ds_store)$)[^.\/]+$/i;
     const lyricExts = /\.(lrc|txt)$/i;
 
     const audioEntries = entries.filter((f) => audioExts.test(f.name));
@@ -2516,7 +2577,7 @@ contentEl.addEventListener('drop', async (e) => {
   const files = [...e.dataTransfer.files];
   if (files.length === 0) return;
   const zips = files.filter((f) => /\.zip$/i.test(f.name));
-  const audios = files.filter((f) => /\.(mp3|m4a|wav|ogg|flac|aac)$/i.test(f.name));
+  const audios = files.filter((f) => !/\.(zip|lrc|txt)$/i.test(f.name));
   for (const z of zips) await importZipFile(z);
   if (audios.length > 0) {
     const progress = showProgressToast(`${audios.length}件のファイルを解析中`);
@@ -3377,5 +3438,194 @@ function recordTrackPlay(trackId) {
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.warn));
 }
+
+//////////////////////// 音響くん (Gen.2 組み込み) ////////////////////////
+(function(){
+  const KEY = 'onkyo_settings_v1';
+  const DEF = { enabled:false, mode:'space', strength:88, bassBoost:false, headTrack:false, antiClip:true };
+  let cfg = Object.assign({}, DEF);
+  try { Object.assign(cfg, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e){}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch(e){} };
+
+  let sys = null, failed = false;
+
+  function build(){
+    if (sys) return sys;
+    if (failed) return null;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AC({ latencyHint:'interactive' });
+    let source;
+    try { source = ctx.createMediaElementSource(audio); }
+    catch(e){ console.warn('音響くん: 接続失敗', e); failed = true; return null; }
+
+    const g = () => ctx.createGain();
+    const inputGain = g(), splitter = ctx.createChannelSplitter(2), merger = ctx.createChannelMerger(2);
+    const leftDelay = ctx.createDelay(0.25), rightDelay = ctx.createDelay(0.25);
+    const leftGain = g(), rightGain = g(), crossLeft = g(), crossRight = g();
+    const bass = ctx.createBiquadFilter(), subBass = ctx.createBiquadFilter(), mid = ctx.createBiquadFilter(), treble = ctx.createBiquadFilter();
+    bass.type='lowshelf'; bass.frequency.value=170;
+    subBass.type='lowshelf'; subBass.frequency.value=75;
+    mid.type='peaking'; mid.frequency.value=2500; mid.Q.value=1;
+    treble.type='highshelf'; treble.frequency.value=6500;
+    const dryGain = g(), wetGain = g(), convolver = ctx.createConvolver();
+    const irLen = Math.floor(ctx.sampleRate * 2.4);
+    const imp = ctx.createBuffer(2, irLen, ctx.sampleRate);
+    for (let ch=0; ch<2; ch++){ const d = imp.getChannelData(ch); for (let i=0;i<irLen;i++) d[i] = (Math.random()*2-1)*Math.pow(1-i/irLen,3); }
+    convolver.buffer = imp;
+    const pan = ctx.createStereoPanner();
+    const limiter = ctx.createDynamicsCompressor();
+    limiter.threshold.value=-10; limiter.knee.value=8; limiter.ratio.value=10; limiter.attack.value=0.003; limiter.release.value=0.2;
+    const vocal = ctx.createDynamicsCompressor();
+    vocal.threshold.value=-20; vocal.knee.value=20; vocal.ratio.value=3; vocal.attack.value=0.005; vocal.release.value=0.15;
+    const master = g(), bypass = g(); bypass.gain.value = 1; master.gain.value = 0;
+
+    source.connect(inputGain); inputGain.connect(splitter);
+    splitter.connect(leftDelay,0); splitter.connect(rightDelay,1);
+    leftDelay.connect(leftGain); rightDelay.connect(rightGain);
+    leftDelay.connect(crossRight); rightDelay.connect(crossLeft);
+    leftGain.connect(merger,0,0); rightGain.connect(merger,0,1);
+    crossLeft.connect(merger,0,0); crossRight.connect(merger,0,1);
+    merger.connect(bass); bass.connect(subBass); subBass.connect(mid); mid.connect(treble);
+    treble.connect(dryGain); treble.connect(convolver); convolver.connect(wetGain);
+    dryGain.connect(pan); wetGain.connect(pan);
+    pan.connect(vocal); vocal.connect(limiter); limiter.connect(master); master.connect(ctx.destination);
+    source.connect(bypass); bypass.connect(ctx.destination);
+
+    sys = { ctx, leftDelay, rightDelay, crossLeft, crossRight, bass, subBass, mid, treble, wetGain, pan, limiter, master, bypass,
+            motion:null, headRun:false, stream:null, lost:0 };
+    return sys;
+  }
+
+  function stopMotion(){ if (!sys) return; if (sys.motion){ clearInterval(sys.motion); sys.motion=null; } sys.pan.pan.value = 0; }
+  function startMotion(speed, depth){
+    stopMotion(); let a = 0;
+    sys.motion = setInterval(() => { a += speed; sys.pan.pan.value = Math.sin(a) * depth; }, 16);
+  }
+
+  async function startHead(){
+    if (!sys || sys.headRun) return;
+    if (!('FaceDetector' in window)){ startMotion(0.002, 0.6); return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ startMotion(0.002, 0.6); return; }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video:true });
+      const video = document.createElement('video');
+      video.srcObject = stream; video.muted = true; video.playsInline = true; await video.play();
+      const det = new FaceDetector({ fastMode:true, maxDetectedFaces:1 });
+      sys.headRun = true; sys.stream = stream; sys.lost = 0;
+      const loop = async () => {
+        if (!sys.headRun) return;
+        try {
+          const faces = await det.detect(video);
+          if (faces.length){
+            sys.lost = 0;
+            const b = faces[0].boundingBox;
+            const p = Math.max(-1, Math.min(1, ((b.x + b.width/2) / video.videoWidth - 0.5) * 2));
+            sys.pan.pan.value = p * 0.9;
+            sys.crossLeft.gain.value = sys.crossRight.gain.value = Math.abs(p) * 1.2;
+            const near = b.width / video.videoWidth > 0.35;
+            sys.wetGain.gain.value = near ? Math.max(0.1, sys.wetGain.gain.value*0.7) : Math.min(1.5, sys.wetGain.gain.value*1.2);
+          } else if (++sys.lost > 300){ cfg.headTrack = false; save(); stopHead(); refreshUI(); return; }
+          else sys.pan.pan.value = 0;
+        } catch(e){}
+        requestAnimationFrame(loop);
+      };
+      loop();
+    } catch(e){ console.warn('音響くん: カメラ拒否'); cfg.headTrack = false; save(); refreshUI(); }
+  }
+  function stopHead(){
+    if (!sys) return;
+    sys.headRun = false;
+    if (sys.stream){ sys.stream.getTracks().forEach(t => { try { t.stop(); } catch(e){} }); }
+    sys.stream = null; sys.lost = 0; sys.pan.pan.value = 0;
+  }
+
+  function disable(){
+    if (!sys) return;
+    stopMotion(); stopHead();
+    ['crossLeft','crossRight','wetGain'].forEach(k => sys[k].gain.value = 0);
+    ['bass','subBass','mid','treble'].forEach(k => sys[k].gain.value = 0);
+    sys.leftDelay.delayTime.value = sys.rightDelay.delayTime.value = 0;
+    sys.master.gain.value = 0; sys.bypass.gain.value = 1;
+  }
+
+  async function apply(){
+    if (!cfg.enabled){ disable(); return; }
+    const s = build(); if (!s) return;
+    try { await s.ctx.resume(); } catch(e){}
+    const k = cfg.strength / 100;
+    s.leftDelay.delayTime.value = s.rightDelay.delayTime.value = 0;
+    s.crossLeft.gain.value = s.crossRight.gain.value = 0;
+    s.bass.gain.value = s.subBass.gain.value = s.mid.gain.value = s.treble.gain.value = 0;
+    s.wetGain.gain.value = 0; s.master.gain.value = 1; s.bypass.gain.value = 0;
+    stopMotion();
+    const set = (ld, rd, cr, wet) => { s.leftDelay.delayTime.value = ld*k; s.rightDelay.delayTime.value = rd*k; s.crossLeft.gain.value = s.crossRight.gain.value = cr*k; s.wetGain.gain.value = wet*k; };
+    switch (cfg.mode){
+      case 'studio': set(.004,.006,.15,.18); s.mid.gain.value = 4*k; s.treble.gain.value = 5*k; break;
+      case 'live': set(.022,.03,.42,.5); s.bass.gain.value = 6*k; break;
+      case 'space': set(.04,.052,.58,.68); s.bass.gain.value = 7*k; s.treble.gain.value = 7*k; startMotion(0.00125, 0.065*k); break;
+      case 'cinema': set(.018,.022,.25,.45); s.bass.gain.value = 6*k; s.subBass.gain.value = 4*k; s.mid.gain.value = -2*k; s.treble.gain.value = 2*k; startMotion(0.0008, 0.04*k); break;
+      case 'home': set(.008,.011,.15,.15); s.mid.gain.value = 2*k; break;
+      case 'rhythm': s.bass.gain.value = 10*k; s.subBass.gain.value = 8*k; s.mid.gain.value = 3*k; s.treble.gain.value = 4*k; s.wetGain.gain.value = .12*k; break;
+      case 'superlive': set(.04,.05,.7,.9); s.bass.gain.value = 8*k; break;
+      case 'echo': set(.07,.09,1.0,1.2); break;
+      case 'relax': s.bass.gain.value = 3*k; s.mid.gain.value = -1*k; s.treble.gain.value = -2*k; s.wetGain.gain.value = .3*k; break;
+    }
+    if (cfg.bassBoost){ s.subBass.gain.value = 8; s.master.gain.value = 0.95; }
+    if (cfg.headTrack) startHead(); else stopHead();
+    if (cfg.antiClip){ s.master.gain.value = Math.min(s.master.gain.value, 0.85); s.limiter.threshold.value = -12; }
+    else s.limiter.threshold.value = -4;
+  }
+
+  // ---- UI ----
+  const $ = id => document.getElementById(id);
+  const modal = $('onkyoModal');
+  function setToggle(el, on, label){ el.textContent = label + (on ? ' ON' : ' OFF'); el.classList.toggle('on', !!on); }
+  function refreshUI(){
+    setToggle($('onkyoPower'), cfg.enabled, '音響');
+    $('onkyoMode').value = cfg.mode;
+    $('onkyoStrength').value = cfg.strength;
+    $('onkyoStrengthVal').textContent = cfg.strength + '%';
+    setToggle($('onkyoBass'), cfg.bassBoost, 'バスブースト');
+    setToggle($('onkyoHead'), cfg.headTrack, 'ヘッドトラック');
+    setToggle($('onkyoClip'), cfg.antiClip, '音割れ対策');
+    $('btnOnkyo').classList.toggle('active', cfg.enabled);
+  }
+  const change = () => { save(); refreshUI(); apply(); };
+
+  $('btnOnkyo').addEventListener('click', () => { refreshUI(); modal.classList.add('open'); });
+  $('onkyoClose').addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+  $('onkyoPower').addEventListener('click', () => { cfg.enabled = !cfg.enabled; change(); });
+  $('onkyoMode').addEventListener('change', e => { cfg.mode = e.target.value; change(); });
+  $('onkyoStrength').addEventListener('input', e => { cfg.strength = Number(e.target.value); change(); });
+  $('onkyoBass').addEventListener('click', () => { cfg.bassBoost = !cfg.bassBoost; change(); });
+  $('onkyoHead').addEventListener('click', () => { cfg.headTrack = !cfg.headTrack; change(); });
+  $('onkyoClip').addEventListener('click', () => { cfg.antiClip = !cfg.antiClip; change(); });
+  $('onkyoReset').addEventListener('click', () => { cfg = Object.assign({}, DEF, { enabled:true }); change(); });
+
+  $('pzApply').addEventListener('click', () => {
+    let mode = 'space', strength = 88, bass = false;
+    switch ($('pzGenre').value){
+      case 'jpop': mode='studio'; strength=85; break;
+      case 'rock': mode='live'; strength=95; break;
+      case 'edm': mode='rhythm'; strength=110; bass=true; break;
+      case 'classic': mode='relax'; strength=70; break;
+      case 'movie': mode='cinema'; strength=100; break;
+    }
+    if ($('pzBass').value === 'yes'){ bass = true; strength += 5; }
+    if ($('pzBass').value === 'no') strength -= 5;
+    if ($('pzLive').value === 'yes' && (mode === 'live' || mode === 'space')) mode = 'superlive';
+    if ($('pzDevice').value === 'speaker') strength += 5;
+    if ($('pzDevice').value === 'earphone') strength -= 5;
+    cfg.mode = mode; cfg.bassBoost = bass; cfg.enabled = true;
+    cfg.strength = Math.max(40, Math.min(115, strength));
+    change();
+    showToast('パーソナライズ完了', 'おすすめ設定を適用しました', 'graphic_eq');
+  });
+
+  // 再生開始時(ユーザー操作後)にグラフを構築・再開
+  audio.addEventListener('play', () => { if (cfg.enabled) apply(); else if (sys) sys.ctx.resume().catch(()=>{}); });
+  refreshUI();
+})();
 </script>
 </body>
